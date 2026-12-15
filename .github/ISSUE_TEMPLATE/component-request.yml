@@ -1,0 +1,69 @@
+name: Component request
+description: Ask for a new component, or a change to one that exists.
+title: "[Component] "
+labels: ["component"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Check `docs/components.md` and Storybook first. An existing component may already do this.
+
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Request type
+      options:
+        - New component
+        - Change to an existing component
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What does the user need to do? What stops them today?
+    validations:
+      required: true
+
+  - type: input
+    id: where
+    attributes:
+      label: Where it appears
+      description: The screen or flow, for example "Home, setup guide".
+    validations:
+      required: true
+
+  - type: input
+    id: closest
+    attributes:
+      label: Closest existing component
+      description: The component from docs/components.md that comes nearest, and what it lacks.
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: states
+    attributes:
+      label: States needed
+      options:
+        - label: Default
+        - label: Hover
+        - label: Focus visible
+        - label: Disabled
+        - label: Loading
+        - label: Completed
+        - label: Error
+        - label: Empty
+
+  - type: textarea
+    id: other-states
+    attributes:
+      label: Other states or details
+      description: Content length, mobile layout, or behaviour with a screen reader.
+
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots
+      description: Drag images here. Show the screen today and a sketch of the need.
