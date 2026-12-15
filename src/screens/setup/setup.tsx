@@ -108,8 +108,7 @@ export function Setup() {
     }
     setSubmitting(true);
     const website_source = !answers.website.trim() ? "empty" : answers.websiteFromEmail ? "email_domain" : "typed";
-    track("setup_answered", { step: 1, website_source });
-    track("setup_answered", { step: 2, customer_places: answers.customerPlaces, team_size: answers.teamSize });
+    track("setup_answered", { website_source, customer_places: answers.customerPlaces, team_size: answers.teamSize, editing });
     if (!editing) {
       track("setup_form_completed", {
         customer_places: answers.customerPlaces,

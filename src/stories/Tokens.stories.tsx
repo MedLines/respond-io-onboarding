@@ -94,6 +94,7 @@ const COLOUR_GROUPS: { name: string; note: string; swatches: { cls: string; labe
 ];
 
 const TYPE = [
+  { cls: "text-display font-semibold", name: "display", value: "32 / 38, semibold", use: "Docs pages only, never in the app" },
   { cls: "text-title font-semibold", name: "title", value: "20 / 24, semibold", use: "Page titles" },
   { cls: "text-large font-semibold", name: "large", value: "16 / 20, semibold", use: "Card and section titles" },
   { cls: "text-reading", name: "reading", value: "14 / 22", use: "Message bubbles" },

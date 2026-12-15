@@ -1,6 +1,6 @@
 /**
- * Prototype analytics. The event names and properties follow the PostHog plan in the Task 1 measurement
- * section (report-v3, "Key events"), so the same calls would work with posthog.capture().
+ * Prototype analytics. The event names and properties follow the PostHog plan in the README, Task 1,
+ * "How to measure it in PostHog", so the same calls would work with posthog.capture().
  *
  * In this prototype, track() never sends data anywhere. It appends the event to a list kept in sessionStorage,
  * so the list and the "once per run" checks survive a page load, and dispatches a window event, so "Last events"
@@ -21,15 +21,18 @@ type Device = "desktop" | "mobile";
 export type InstallRoute = "test_page" | "whatsapp_business_app" | "whatsapp_new_number" | "whatsapp_move_number" | "oauth";
 
 export type AnalyticsEvents = {
-  /** Setup step 1, the first screen after sign-up, shows. Fires once per run. */
+  /** The setup screen, the first screen after sign-up, shows. Fires once per run. */
   signup_completed: { method: "email" };
   /** A video was opened: the founder video under Home's Resources, or the Lifecycle video in a setup guide. */
   video_opened: { video: "founder"; from: "home_resources" } | { video: "lifecycle"; from: "home_guide" | "inbox_guide" };
-  /** One setup step was submitted. Values are summaries, never the typed text. */
-  setup_answered:
-    | { step: 1; website_source: "email_domain" | "typed" | "empty" }
-    | { step: 2; customer_places: CustomerPlace[]; team_size: TeamSize | null };
-  /** Both setup steps are done. */
+  /** The setup screen was submitted: the first time, or again from "Edit answers". Values are summaries, never the typed text. */
+  setup_answered: {
+    website_source: "email_domain" | "typed" | "empty";
+    customer_places: CustomerPlace[];
+    team_size: TeamSize | null;
+    editing: boolean;
+  };
+  /** Setup is done for the first time. Not sent again on edit. */
   setup_form_completed: {
     customer_places: CustomerPlace[];
     /** null when the optional team size was skipped. */
@@ -39,8 +42,8 @@ export type AnalyticsEvents = {
   };
   /** Home showed the recommended channel card. Fires once per run. */
   recommended_channel_shown: { channel: ChannelId; source_answer: CustomerPlace | null };
-  /** A "Change" link next to a personalised line was used. A high rate means our guesses are wrong. */
-  setup_change_opened: { field: "business_name" | "website" | "customer_places" | "team_size" };
+  /** "Edit answers" on Home was used. A high rate means our guesses from the email are wrong. */
+  setup_change_opened: { from: "home" };
   /** "See all channels" left the recommendation. */
   channel_catalog_opened: { from: "home" };
   /** Setup saved, waiting for a message. Not "connected": nothing is verified yet. */

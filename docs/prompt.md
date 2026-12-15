@@ -11,7 +11,7 @@ Claude Code, in a fresh agent session. The agent could read:
 - `package.json`
 - the props and types that `src/components/` exports
 
-It could not read the other screens in `src/screens/` or the routes in `src/app/`. That is the point of the test: a newcomer, person or AI, has the docs and nothing else. It worked only in `src/screens/second-screen/` and `src/app/channels/`, kept a log of every guess as it went, and had to pass `pnpm lint`, `pnpm typecheck` and `pnpm build`.
+It could not read the other screens in `src/screens/` or the routes in `src/app/`. That is the point of the test. A newcomer, person or AI, has the docs and nothing else. It worked only in `src/screens/second-screen/` and `src/app/channels/`, kept a log of every guess as it went, and had to pass `pnpm lint`, `pnpm typecheck` and `pnpm build`.
 
 ## The prompt
 
@@ -70,7 +70,7 @@ Each line is a place where the agent had to guess, or where the right part does 
 
 1. **No heading component.** The rules say not to rebuild a component with raw elements, but there is none for a page title or a section title. The agent used raw `h1` and `h2` with token classes and guessed the weights.
 2. **No page layout.** No page container, width or padding is documented. The agent copied the SetupCard grid example and guessed the rest.
-3. **`max-w-*` in `className`.** The docs say width is allowed, the lint rejects `max-w-*`. The docs must say which width classes pass.
+3. **`max-w-*` in `className`.** The docs say width is allowed, but the lint rejects `max-w-*`. The docs must say which width classes pass.
 4. **No search field.** TextField says "Not for: a search box in a toolbar" but does not say what to use instead. TextField also has no icon slot for `search-normal`.
 5. **No way to announce a result count.** The agent added its own live region for "N channels match".
 6. **No left arrow or left chevron icon** for a back link.
@@ -90,20 +90,20 @@ Guesses that were content, not system gaps: the descriptions of 12 channels, and
 
 Each change closes a numbered gap above. Released as 0.2.0 in `CHANGELOG.md`.
 
-- `docs/components.md` opens with "Common mistakes", a list of the real errors from this test. (Gaps 1, 3, 7, 8, 9, 10, 12)
-- The `className` rule now says it is for placement and outer spacing only, and that `max-w-*` and other widths go on a wrapper. The `rio(placement-only)` message says the same. (Gap 3)
-- A "Page headings" section gives the `h1`, `h2` and intro line classes, and says there is no Heading component. (Gap 1)
-- A "Theme" section says the theme lives on `<html data-theme>` and that screens do not set it. (Gap 15)
-- Button: `href` is documented as `next/link`, so client routing and the base path apply. (Gap 7)
-- ProgressIndicator: `value` is steps done, and the label example is "0 of 3 done", never "Step 1 of 3". (Gap 8, R1)
-- StatusBanner: the docs say it takes text, not children, and how to pair it with choice cards. (Gap 12)
-- SetupCard: new `selected` prop for choice cards. It shows the selected border and a tick, and gives the action `aria-pressed`. New `Selected` story. (Gap 9, R3)
-- SetupCard: the docs say how to recommend one option among equal choices, without the screen's primary button. (Gap 10)
-- TextField: new `icon` prop, a decorative icon at the start of the box, and a `WithIcon` story. The docs say a search above a catalog is a TextField with `type="search"` and `icon="search-normal"`. (Gap 4, R4)
-- Icon: new `arrow-left` and `award`. The Popular tag on SetupCard now uses `award`. (Gap 6)
-- The screen now uses all three: the search icon, the arrow on "Back to Home", and `selected` on the picked WhatsApp route card. (Gaps 4, 6, 9)
+- **Gaps 1, 3, 7, 8, 9, 10, 12.** `docs/components.md` opens with "Common mistakes", a list of the real errors from this test.
+- **Gap 3.** The `className` rule now says it is for placement and outer spacing only, and that `max-w-*` and other widths go on a wrapper. The `rio(placement-only)` message says the same.
+- **Gap 1.** A "Page headings" section gives the `h1`, `h2` and intro line classes, and says there is no Heading component.
+- **Gap 15.** A "Theme" section says the theme lives on `<html data-theme>` and that screens do not set it.
+- **Gap 7.** The Button docs now say `href` renders `next/link`, so client routing and the base path apply.
+- **Gap 8, R1.** In ProgressIndicator, `value` is steps done, and the label example is "0 of 3 done", never "Step 1 of 3".
+- **Gap 12.** The StatusBanner docs say it takes text, not children, and how to pair it with choice cards.
+- **Gap 9, R3.** SetupCard has a new `selected` prop for choice cards. It shows the selected border and a tick, and gives the action `aria-pressed`. New `Selected` story.
+- **Gap 10.** The SetupCard docs say how to recommend one option among equal choices, without the screen's primary button.
+- **Gap 4, R4.** TextField has a new `icon` prop, a decorative icon at the start of the box, and a `WithIcon` story. The docs say a search above a catalog is a TextField with `type="search"` and `icon="search-normal"`.
+- **Gap 6.** Icon has two new names, `arrow-left` and `award`. The Popular tag on SetupCard now uses `award`.
+- **Gaps 4, 6, 9.** The screen now uses all three: the search icon, the arrow on "Back to Home", and `selected` on the picked WhatsApp route card.
 
-Still open: a page layout component (gap 2), a result count region (gap 5), `aria-expanded` and a ref on SetupCard actions (gap 11), a panel component (gap 13) and docs for the onboarding store (gap 14).
+Five gaps are still open. Gap 2 is a page layout component and gap 5 a result count region. Gap 11 is `aria-expanded` and a ref on SetupCard actions. Gap 13 is a panel component, and gap 14 is docs for the onboarding store.
 
 ### Open gaps on the screen today
 
@@ -118,3 +118,48 @@ The prompt says to use only components from the library. These parts of the two 
 - **Off-scale spacing.** A few classes sit between scale steps: `md:w-68`, `md:w-60`, `gap-2.5`, `-ms-3.5`, `inset-x-3.5`.
 
 The WhatsApp question itself is no longer hand-built. It uses ChoiceGroup with `layout="rows"` and an option `tag`, added in R12.
+
+## Second run, with the agent layer
+
+On 15 Dec 2026 a fresh agent got the exact prompt above again. It worked in a copy of the repo with `src/screens/second-screen/`, `src/app/channels/` and this file removed, so it could not copy the first answer. It read `CLAUDE.md`, `AGENTS.md` with its new component index, and the design system skill in `.claude/skills/respond-io-design-system/`. It ran the lint on each file after each edit, as the hook in `.claude/settings.json` does in a session started in the repo.
+
+| Check | Result |
+| --- | --- |
+| Lint after each edit | 0 errors on all 4 files. A probe file with `p-[13px]` gave `rio(no-arbitrary-value)`, so the gate was live. |
+| First full `pnpm lint` | 0 errors. The 4 complexity warnings are in files that existed before. |
+| `pnpm typecheck`, `pnpm build` | Pass. `/channels` is static. |
+| Screens | 12 screenshots: 1440 and 390 px, dark and light, the WhatsApp question open, and an empty search. |
+
+Run 1 needed 5 corrections because the docs were missing something. Run 2 got all 5 right on its own:
+
+| Run 1 correction | Run 2 |
+| --- | --- |
+| R1: "Step 1 of 3" next to an empty bar | `value={0}`, "0 of 3 done" |
+| R3: no picked state on a route card | `selected`, with "Selected" and the tick |
+| R4: no search icon | `icon="search-normal"` |
+| R10: a bare chevron for back | "Back to Home" with the arrow, above the title |
+| R7b: two primary buttons at once | One primary: Connect on the recommended card |
+
+It logged 8 unclear spots, against 15 in run 1. The biggest one is a good sign. It saw that the prompt asks for route cards, while `docs/components.md` says the WhatsApp question moved to ChoiceGroup rows on its own screen. It followed the prompt and wrote the conflict down, and did not guess silently.
+
+What run 2 still got wrong, and what changed:
+
+- The catalog used the narrow setup frame, `max-w-160`, so cards sat 2 across. The skill named only that frame. It now names two, the setup frame and the in-app frame, `max-w-7xl`.
+- Connect on the other cards and "See plans" did nothing, and search skipped the recommended card. That is product wiring, as in R2 and R10 of run 1. Docs cannot give it.
+- The first skill test, an "Invite your team" screen, found 7 more gaps the same day. Six were missing guidance: the EmptyState action when the next step is a form on the page, the panel surface, plain lists, where a success banner goes, the page frame and the back-link edge. The seventh was a lint rule that read `border-b-0` as a colour. I fixed all 7 in the skill and the lint.
+
+## Third run: Haiku, in its own Claude Code session
+
+After the frame fix, a third agent got the same prompt on Claude Haiku, the smallest model. It ran as a real Claude Code session started in a fresh copy, so `CLAUDE.md`, `AGENTS.md`, the skill and the lint hook loaded on their own. It took 42 turns and 6 minutes.
+
+| Check | Result |
+| --- | --- |
+| First full `pnpm lint` | 0 errors. I ran it again on its files and got 0. |
+| Lint hook | No errors came back on its 8 edits. The hook reports only errors, so this shows no mistakes, not that it fired. |
+| `pnpm typecheck`, `pnpm build` | Pass. I ran typecheck again and got 0 errors. |
+| Screens | 10 screenshots: 1440 and 390 px, dark and light, the WhatsApp question before and after a pick, and an empty search. |
+
+Of the 5 doc-gap corrections from run 1, it got 4 right on its own: "0 of 3 done", the search icon, "Back to Home" with the arrow, and the selected route card. It missed one. The empty search shows a primary "Clear search" while the recommended card keeps its primary Connect. The rule is in the skill and in `docs/components.md`, but nothing checks it, so a small model can miss it. A lint rule that counts primary buttons on a screen is the next step.
+
+It used the in-app frame, so the catalog sits 4 across, like respond.io. Its log lists 24 guesses with file and line, and a list of what it did not verify, such as axe and a full keyboard pass. It also reported one slip of its own: an `ls -R` showed file names in the folders it was told not to read. It opened none of them.
+

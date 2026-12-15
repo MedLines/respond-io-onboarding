@@ -117,6 +117,9 @@
 [data-theme="dark"] { color-scheme: dark; }
 
 /* Layer 2: theme roles, mapped to Tailwind utilities. light-dark(light, dark). */
+/* A short laptop screen, such as 1280x720 or 1366x768. Long panels hide their secondary rows here, so nothing scrolls. */
+@custom-variant short (@media (max-height: 860px));
+
 @theme inline {
   --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
 
@@ -205,6 +208,9 @@
   --text-large--line-height: 20px;
   --text-title: 20px;
   --text-title--line-height: 24px;
+  /* Docs and showcase pages only, such as the Storybook welcome page. The app never goes above title. */
+  --text-display: 32px;
+  --text-display--line-height: 38px;
 
   /* Shape: DLS radius-rectangular-4, radius-rectangular-8, radius-rounded */
   /*
@@ -560,5 +566,17 @@ html:active-view-transition-type(back)::view-transition-new(.page) {
   body {
     font-size: var(--text-body);
     line-height: var(--text-body--line-height);
+  }
+  /* Tailwind 4 gives buttons the default arrow. Every control that acts on a click shows the pointer, and a disabled one shows "not allowed". */
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  summary,
+  select:not(:disabled) {
+    cursor: pointer;
+  }
+  button:disabled,
+  [role="button"][aria-disabled="true"],
+  select:disabled {
+    cursor: not-allowed;
   }
 }

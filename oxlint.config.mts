@@ -111,6 +111,11 @@ export default defineConfig({
       files: ["**/*.{ts,tsx,mts}"],
       rules: { "no-var": "error", "prefer-const": "error", "prefer-spread": "error", complexity: ["warn", { max: 15 }] },
     },
+    {
+      // The Storybook manager frame cannot load tokens.css, so its theme copies the dark token values by name.
+      files: [".storybook/theme.ts"],
+      rules: { "rio/no-raw-color": "off" },
+    },
   ],
   ignorePatterns: [".next/**", "out/**", "storybook-static/**", "node_modules/**", "lint/**", "next-env.d.ts"],
 });

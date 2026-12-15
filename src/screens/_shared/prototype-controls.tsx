@@ -18,7 +18,7 @@ import { Icon } from "@/components/primitives/icon";
 import { Button } from "@/components/primitives/button";
 import { LastEvents } from "./last-events";
 import { PrototypeNote } from "./prototype-note";
-import { PlainLink, TextLink } from "./text-link";
+import { PlainLink, TextLink } from "@/components/primitives/text-link";
 import { applyTheme, restoreTheme, useTheme } from "./theme";
 
 export type PrototypeAction = { label: string; onClick: () => void };

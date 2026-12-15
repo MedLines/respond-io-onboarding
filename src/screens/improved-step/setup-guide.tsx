@@ -12,7 +12,7 @@ import { LifecycleStep } from "../_shared/lifecycle-step";
 import { WaitingRow } from "@/screens/_shared/message-preview";
 import { PrototypeNote, type NotePlace } from "../_shared/prototype-note";
 import { InviteTeamCard } from "../_shared/invite-team-card";
-import { TextLink } from "../_shared/text-link";
+import { TextLink } from "@/components/primitives/text-link";
 import { useInboxChannel, type InboxChannel } from "./inbox-frame/channel";
 import { TIMES, type FlowState } from "./flow";
 

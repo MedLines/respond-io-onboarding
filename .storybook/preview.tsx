@@ -1,4 +1,5 @@
 import type { Preview } from "@storybook/nextjs-vite";
+import { rioTheme } from "./theme";
 import "../src/tokens/tokens.css";
 
 const preview: Preview = {
@@ -6,7 +7,8 @@ const preview: Preview = {
     layout: "padded",
     controls: { matchers: { color: /(background|color)$/i } },
     a11y: { test: "error" },
-    options: { storySort: { order: ["Foundations", "Primitives", "Components", "Screens"] } },
+    docs: { theme: rioTheme },
+    options: { storySort: { order: ["Introduction", "Foundations", "Primitives", "Components", "Screens"] } },
   },
   decorators: [
     (Story) => (

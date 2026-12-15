@@ -1,5 +1,5 @@
 /**
- * A text link inside a sentence or under a card. Not a Button: it navigates and sits in running text.
+ * A text link inside a sentence or under a card. Not a Button. It navigates and sits in running text.
  * - link: blue and underlined. text-link passes 4.5:1 on canvas and surface in both themes. Not on bg-raised in dark (3.9:1).
  * - quiet: secondary text, underlined. For a way out that should not compete with the task, such as "See all channels".
  */

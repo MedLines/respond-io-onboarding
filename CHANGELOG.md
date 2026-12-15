@@ -8,6 +8,47 @@ Versions follow [Semantic Versioning](https://semver.org):
 - Minor: a new component, prop, state or token. Screens keep working.
 - Patch: a fix to a look or a behaviour. The API stays the same.
 
+## 0.3.0
+
+### Agent layer
+
+- New design system skill, `.claude/skills/respond-io-design-system/SKILL.md`: structure, which component to pick for each job, conventions, rules as "not X, use Y" with exceptions, and how to check work.
+- `AGENTS.md` now opens with a one-line index of every component and points at the skill.
+- New Claude Code hook, `.claude/settings.json`: runs the lint on every file an agent edits.
+
+### Storybook
+
+- New Introduction › Welcome page, the first page: what the system is, every component live, the foundations, and the agent layer. Built from the set, `src/stories/welcome-page.tsx`.
+- The Storybook frame and the docs use respond.io's dark colours, from `.storybook/theme.ts`.
+
+### Tokens
+
+- New `text-display`, 32 / 38, for docs pages only. The app never goes above `title`.
+- New `short:` variant, `max-height: 860px`, for short laptop screens.
+- Buttons show the pointer cursor again, and disabled ones show "not allowed". Tailwind 4 had dropped it. The rule is in the base layer of `tokens.css`, so Storybook gets it too.
+- Spacing is an explicit token: `--spacing: 4px`, with the step scale in `docs/components.md` and the skill.
+- Storybook › Foundations › Tokens now shows every colour group, type, spacing, radius, control heights and motion.
+
+### Components
+
+- New primitive: TextLink, with tones `link` and `quiet`, and PlainLink for pages outside the app. It moved from `src/screens/_shared/` into the set, because four places use it. New docs entry, index line, skill row and 7 stories.
+- ChecklistItem, compact: new `bodyOpen` and `aside` props. `onOpen` now shows one chevron that opens and closes the item in the same place. New `CompactCompletedWithTime` and `CompactReopened` stories.
+- ChecklistItem, card: a row with nothing inside no longer shows a chevron or opens.
+
+### Screens
+
+- The AI Agent step in the Inbox guide hides its 4 feature rows on short screens, so the guide fits at 1280 by 720 without scrolling. The proof card stays.
+
+### Hosting
+
+- The site and Storybook are on Vercel. The GitHub Pages deploy workflow is removed, and CI now runs on every push to `main` as well as on pull requests.
+
+### Lint
+
+- `known-token` no longer reads border widths such as `border-b-0` or `border-x-2` as colours.
+- `.storybook/theme.ts` may hold raw colours, because the Storybook frame cannot load the tokens.
+- New rule `rio/stable-scroll`: `overflow-y-auto` fails. Use `scroll-stable`, which reserves the scrollbar gutter.
+
 ## 0.2.0
 
 ### Components

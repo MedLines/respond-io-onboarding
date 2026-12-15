@@ -27,7 +27,10 @@ type AiAgentStepProps = {
 export function AiAgentStep({ website, action, note }: AiAgentStepProps) {
   return (
     <div className="flex flex-col items-start gap-2.5">
-      <AiAgentFeatures />
+      {/* On a short laptop screen the four rows give way, so the guide fits without scrolling. The proof below shows the same thing by example. */}
+      <div className="short:hidden">
+        <AiAgentFeatures />
+      </div>
       {/* The proof, drawn as the reply it would have sent: the AI Agent's avatar and name, its bubble, then its source. */}
       <figure className="flex w-full flex-col gap-1.5 rounded-md border border-border-subtle p-2.5">
         <figcaption className="text-caption text-text-secondary">Its answer to your test message:</figcaption>

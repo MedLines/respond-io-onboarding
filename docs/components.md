@@ -59,7 +59,7 @@ Path: `src/components/primitives/button.tsx`
 
 Purpose: the control for every action, and for links that look like actions.
 
-Not for: a link inside a sentence. Use a text link.
+Not for: a link inside a sentence. Use TextLink.
 
 | Prop | Type | Default | Note |
 | --- | --- | --- | --- |
@@ -745,6 +745,36 @@ import { Badge } from "@/components/primitives/badge";
 
 <Badge tone="info">Optional</Badge>
 <Badge tone="success" icon="tick-circle">Live</Badge>
+```
+
+### TextLink
+
+Path: `src/components/primitives/text-link.tsx`
+
+Purpose: a link inside a sentence or under a card, such as "Edit answers" or "See all channels". It navigates through `next/link`, so client routing and the base path apply. `PlainLink` has the same look for a page outside the Next.js app, such as the static Storybook.
+
+Not for: an action. Use Button. Not for a link that should look like a button, or a back link. Use Button with `href`.
+
+| Prop | Type | Default | Note |
+| --- | --- | --- | --- |
+| `href` | `string` | required | Where the link goes. |
+| `tone` | `"link" \| "quiet"` | `"link"` | `link` is blue and underlined. `quiet` is secondary text, underlined, for a way out that should not compete with the task. |
+| `children` | `ReactNode` | required | Words that say where the link goes. Never "click here". |
+| `className` | `string` | none | Placement only. |
+
+States: default, hover, focus-visible. The stories are `Default`, `Quiet`, `InSentence`, `Hover`, `FocusVisible`, `Plain` and `Themes`.
+
+Accessibility:
+
+- It is a real link, so it reads as a link and opens with Enter.
+- `text-link` passes 4.5:1 on the canvas and surface backgrounds in both themes. In dark, it reaches only 3.9:1 on `bg-raised`, so use `quiet` there.
+- The underline is always there, so colour is never the only sign that it is a link.
+
+```tsx
+import { TextLink } from "@/components/primitives/text-link";
+
+<TextLink href="/?edit=1">Edit answers</TextLink>
+<TextLink href="/channels" tone="quiet">See all channels</TextLink>
 ```
 
 ### Icon

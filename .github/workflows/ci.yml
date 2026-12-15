@@ -1,8 +1,10 @@
 name: CI
 
-# Runs on every pull request. A pull request merges only when all jobs pass.
+# Runs on every push to main and on every pull request. A pull request merges only when all jobs pass.
 
 on:
+  push:
+    branches: [main]
   pull_request:
 
 permissions:

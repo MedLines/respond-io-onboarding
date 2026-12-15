@@ -42,7 +42,8 @@ const RADII = names("radius");
 
 // Class words that are not colours, so the colour check must not flag them.
 const TEXT_KEYWORDS = new Set(["left", "right", "center", "justify", "start", "end", "wrap", "nowrap", "balance", "pretty", "ellipsis", "clip"]);
-const BORDER_KEYWORDS = /^(0|2|t|b|l|r|x|y|s|e|solid|dashed|none|collapse|separate|spacing.*)$/;
+// Border widths and styles, not colours: border-2, border-b, border-b-0, border-x-2, divide-y.
+const BORDER_KEYWORDS = /^(0|2|((t|b|l|r|x|y|s|e)(-(0|2))?)|solid|dashed|none|collapse|separate|spacing.*)$/;
 
 // Strips variants (hover:, md:, [&>svg]:) and the important mark from a class.
 function utilityOf(token) {

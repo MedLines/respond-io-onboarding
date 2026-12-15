@@ -8,7 +8,7 @@ import { TEAM_LABELS, type Recommendation } from "@/lib/onboarding-rules";
 import type { OnboardingAnswers } from "@/lib/onboarding-store";
 import { ChannelMark, type ChannelName } from "@/components/primitives/channel-mark";
 import { Icon } from "@/components/primitives/icon";
-import { TextLink } from "../_shared/text-link";
+import { TextLink } from "@/components/primitives/text-link";
 
 type SetupAnswersProps = {
   answers: OnboardingAnswers;
@@ -50,7 +50,7 @@ export function SetupAnswers({ answers, recommendation, channel, className }: Se
           </p>
         )}
         <p className="text-body">
-          <TextLink href="/?edit=1" onClick={() => track("setup_change_opened", { field: "business_name" })}>
+          <TextLink href="/?edit=1" onClick={() => track("setup_change_opened", { from: "home" })}>
             Edit answers
           </TextLink>
         </p>

@@ -51,7 +51,7 @@ import { MessagePreview } from "@/screens/_shared/message-preview";
 import { Confetti } from "./all-done";
 import { InviteTeamCard } from "../_shared/invite-team-card";
 import { PrototypeNote, useNote, type NotePlace } from "../_shared/prototype-note";
-import { TextLink } from "../_shared/text-link";
+import { TextLink } from "@/components/primitives/text-link";
 import { useFocusHeading } from "../_shared/use-focus-heading";
 import { useMediaQuery, WIDE } from "../_shared/use-media-query";
 import { AppFrame } from "./app-frame";
