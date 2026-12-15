@@ -86,7 +86,6 @@ export const WHATSAPP_ROUTES: WhatsAppRouteInfo[] = [
     route: "coexistence",
     label: "WhatsApp Business app",
     description: "Keep using the app. Your chats stay in it.",
-    tag: "Recommended",
     mark: { channel: "whatsapp-business" },
     steps: ["Sign in with Meta.", "Scan the code with the WhatsApp Business app to link the number.", TEST_STEP],
     // respond.io WhatsApp Business App Quick Start (Coexistence), cited in the Task 1 report, WhatsApp section, Fact 3.

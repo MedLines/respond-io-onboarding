@@ -111,13 +111,15 @@ function ViewLink({ id, label, icon, count, current, onSelect }: ViewLinkProps) 
       onClick={select}
       className={cn(
         ROW,
+        // On phones the three views share one row, so the label and its count sit together in the middle of each tab.
+        "max-md:justify-center",
         "transition-colors duration-150 ease-out motion-reduce:transition-none",
         "outline-border-focus focus-visible:outline-2 focus-visible:-outline-offset-2",
         current ? "bg-bg-selected font-semibold text-text-strong" : "text-text-primary hover:bg-action-ghost-hover",
       )}
     >
       <Icon name={icon} size="md" variant={current ? "bold" : "linear"} className={cn("hidden sm:block", current ? "text-text-strong" : "text-icon-secondary")} />
-      <span className="flex-1 truncate">{label}</span>
+      <span className="truncate md:flex-1">{label}</span>
       {count > 0 && (
         <span className="tabular-nums">
           {count}

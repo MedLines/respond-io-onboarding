@@ -111,7 +111,7 @@ export function SetupGuide({ state, website, steps, doneElsewhere = [], invite, 
           aria-label="Setup progress"
         />
         <ChecklistGroup aria-label="Setup steps">
-          {withTip(buildSteps({ phase: state.phase, stage: state.stage, steps, channel, website, handlers }).filter((step) => !(doneElsewhere as readonly string[]).includes(step.id)), tip, state.stage, handlers).map((step) => (
+          {withTip(buildSteps({ phase: state.phase, stage: state.stage, chatOpen: state.chatOpen, steps, channel, website, handlers }).filter((step) => !(doneElsewhere as readonly string[]).includes(step.id)), tip, state.stage, handlers).map((step) => (
             // data-guide-step lets "Show stages" in the chat find the visible guide's Lifecycle tip.
             <div key={step.id} data-guide-step={step.id} className="scroll-mt-4">
               <ChecklistItem
@@ -122,6 +122,7 @@ export function SetupGuide({ state, website, steps, doneElsewhere = [], invite, 
                 aside={TIME_ONLY.test(step.description ?? "") ? step.description : undefined}
                 action={step.action}
                 kind={step.id === "lifecycle" ? "tip" : "step"}
+                tag={step.id === "lifecycle" ? "Tip" : undefined}
                 onOpen={step.onOpen}
                 bodyOpen={step.expanded}
               >
@@ -215,6 +216,8 @@ type BuildInput = {
   phase: FlowState["phase"];
   /** The test chat's lifecycle stage, marked in the Lifecycle step. */
   stage: FlowState["stage"];
+  /** The test chat is open, so the reply box is on screen. */
+  chatOpen: boolean;
   /** The one step in progress, from currentGuideStep(). Every other step not done is to do. */
   current?: GuideStepId | null;
   steps: GuideStep[];
@@ -254,10 +257,10 @@ function connectStep(step: GuideStep, { phase, handlers }: BuildInput): Step {
   return { id: step.id, title: step.title, status: "in-progress", body };
 }
 
-function replyStep(step: GuideStep, { current }: BuildInput): Step {
+function replyStep(step: GuideStep, { current, chatOpen }: BuildInput): Step {
   if (step.done) return doneStep(step, TIMES.reply);
   if (current !== step.id) return todoStep(step);
-  return { id: step.id, title: step.title, status: "in-progress", body: "Type below and press Enter." };
+  return { id: step.id, title: step.title, status: "in-progress", body: chatOpen ? "Type below and press Enter." : "Open the chat in Unassigned to reply." };
 }
 
 /**

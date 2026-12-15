@@ -8,6 +8,13 @@ Versions follow [Semantic Versioning](https://semver.org):
 - Minor: a new component, prop, state or token. Screens keep working.
 - Patch: a fix to a look or a behaviour. The API stays the same.
 
+## 0.3.1
+
+### Components
+
+- `ChecklistItem`: a `kind="tip"` item keeps its info-circle mark when done, never the green tick, and its line stays neutral. A done tip no longer looks like a counted step.
+- `SetupCard`: each footer button's name is its label, then the card title, such as "Connect Instagram". Before, the title was only the description.
+
 ## 0.3.0
 
 ### Agent layer

@@ -339,10 +339,14 @@ function CardFooter({ primary, secondary, selected, describedBy }: CardFooterPro
 
 type CardButtonProps = { action: SetupCardAction; variant: "primary" | "secondary"; pressed?: boolean; describedBy: string };
 
-/** Footer actions are 32px, padding 0 14px, as respond.io's step and catalog actions, measured on 15 Dec 2026. The card title describes each button, so a screen reader says "Connect, Website Chat" and not six bare "Connect"s. */
+/**
+ * Footer actions are 32px, padding 0 14px, as respond.io's step and catalog actions, measured on 15 Dec 2026.
+ * The name is the label, then the card title: "Connect Website Chat", not 14 bare "Connect"s. The visible label comes first, so voice control still finds it.
+ */
 function CardButton({ action, variant, pressed, describedBy }: CardButtonProps) {
+  const id = useId();
   return (
-    <Button variant={variant} size="md" loading={action.loading} onClick={action.onClick} aria-pressed={pressed} aria-describedby={describedBy}>
+    <Button id={id} variant={variant} size="md" loading={action.loading} onClick={action.onClick} aria-pressed={pressed} aria-labelledby={`${id} ${describedBy}`}>
       {action.label}
     </Button>
   );

@@ -75,7 +75,7 @@ export const Recommended: Story = {
     const canvas = within(canvasElement);
     await expect(canvas.getByText("Recommended for you")).toBeInTheDocument();
     await expect(canvas.getByText(RECOMMENDED_REASON)).toBeInTheDocument();
-    await expect(canvas.getByRole("button", { name: "Connect" })).toHaveAccessibleDescription("Website Chat");
+    await expect(canvas.getByRole("button", { name: "Connect Website Chat" })).toBeInTheDocument();
   },
 };
 
@@ -91,8 +91,8 @@ export const Locked: Story = {
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await expect(canvas.queryByRole("button", { name: "Connect" })).not.toBeInTheDocument();
-    await expect(canvas.getByRole("button", { name: "See plans" })).toBeInTheDocument();
+    await expect(canvas.queryByRole("button", { name: /^Connect\b/ })).not.toBeInTheDocument();
+    await expect(canvas.getByRole("button", { name: /^See plans\b/ })).toBeInTheDocument();
   },
 };
 
@@ -143,7 +143,7 @@ export const Loading: Story = {
     secondaryAction: undefined,
   },
   play: async ({ canvasElement, args }) => {
-    const button = within(canvasElement).getByRole("button", { name: "Connect" });
+    const button = within(canvasElement).getByRole("button", { name: /^Connect\b/ });
     await expect(button).toHaveAttribute("aria-busy", "true");
     await userEvent.click(button);
     await expect(args.primaryAction?.onClick).not.toHaveBeenCalled();
@@ -159,7 +159,7 @@ export const Hover: Story = {
 export const FocusVisible: Story = {
   play: async ({ canvasElement }) => {
     await userEvent.tab();
-    await expect(within(canvasElement).getByRole("button", { name: "Connect" })).toHaveFocus();
+    await expect(within(canvasElement).getByRole("button", { name: /^Connect\b/ })).toHaveFocus();
   },
 };
 
@@ -212,13 +212,13 @@ export const Selected: Story = {
   render: () => <ChoiceDemo />,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    const keep = canvas.getByRole("button", { name: "Keep the app" });
-    const move = canvas.getByRole("button", { name: "Move my number" });
+    const keep = canvas.getByRole("button", { name: /^Keep the app\b/ });
+    const move = canvas.getByRole("button", { name: /^Move my number\b/ });
     await expect(keep).toHaveAttribute("aria-pressed", "false");
     await userEvent.click(move);
     await expect(move).toHaveAttribute("aria-pressed", "true");
     await expect(keep).toHaveAttribute("aria-pressed", "false");
-    await expect(move).toHaveAccessibleDescription("In another provider");
+    await expect(move).toHaveAccessibleName("Move my number In another provider");
     // Every choice card keeps its "Selected" line, so the footer never reflows. Only the picked card shows it.
     await expect(canvas.getAllByText("Selected").filter((line) => line.dataset.state === "shown")).toHaveLength(1);
   },
@@ -229,7 +229,7 @@ export const Highlighted: Story = {
   args: { mark: { channel: "messenger" }, title: "Facebook Messenger", description: "Reply to messages sent to your Facebook Page.", tag: "popular", highlighted: true, secondaryAction: { label: "Connect", onClick: fn() } },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    const connect = canvas.getByRole("button", { name: "Connect" });
+    const connect = canvas.getByRole("button", { name: /^Connect\b/ });
     await expect(connect).not.toHaveAttribute("aria-pressed");
     await expect(canvas.queryByText("Selected")).toBeNull();
   },
@@ -305,8 +305,8 @@ export const ChannelGrid: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(canvas.getAllByRole("listitem")).toHaveLength(CHANNELS.length);
-    await expect(canvas.getAllByRole("button", { name: "See plans" })).toHaveLength(1);
-    await expect(canvas.getAllByRole("button", { name: "Connect" })).toHaveLength(CHANNELS.length - 1);
+    await expect(canvas.getAllByRole("button", { name: /^See plans\b/ })).toHaveLength(1);
+    await expect(canvas.getAllByRole("button", { name: /^Connect\b/ })).toHaveLength(CHANNELS.length - 1);
   },
 };
 
@@ -356,7 +356,7 @@ export const TestMessage: Story = {
     await userEvent.click(canvas.getByRole("button", { name: "Simulate message" }));
     await expect(canvas.getByRole("status")).toHaveTextContent("Verified. Your test message arrived.");
     await expect(canvas.getByText("Hi, do you deliver to Nasr City?")).toBeInTheDocument();
-    await expect(canvas.getByRole("button", { name: "Open the chat" })).toBeInTheDocument();
+    await expect(canvas.getByRole("button", { name: /^Open the chat\b/ })).toBeInTheDocument();
   },
 };
 

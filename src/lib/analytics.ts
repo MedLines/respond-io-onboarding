@@ -60,8 +60,8 @@ export type AnalyticsEvents = {
   first_message_banner_shown: { view_before: string; view_of_chat: string };
   /** The first chat opens. Fires once per run: check timestamps.firstConversationOpenedAt before firing. */
   first_conversation_opened: { source: "proof_card" | "banner" | "empty_state_link" | "list"; seconds_since_message: number | null };
-  /** First reply delivered. Owned by the Inbox screen. */
-  first_reply_sent: { seconds_since_message: number | null; seconds_since_signup: number | null };
+  /** First reply delivered. Owned by the Inbox screen. It fires once for the test chat, with is_test true, and once for the first real customer, with is_test false. The main number counts only the second. */
+  first_reply_sent: { is_test: boolean; seconds_since_message: number | null; seconds_since_signup: number | null };
   /** The AI Agent step in the setup guide opened for the first time. Fires once per run. */
   ai_agent_preview_shown: { channel: ChannelId; from: "home" | "inbox" };
   /** "Turn on AI Agent" in the setup guide. The Growth plan upgrade starts here. */

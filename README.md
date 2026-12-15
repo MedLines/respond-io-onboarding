@@ -12,6 +12,14 @@ A new respond.io user connects a channel, and the first customer message lands i
 | Storybook | https://respond-io-onboarding.vercel.app/storybook/ |
 | Repo | https://github.com/MedLines/respond-io-onboarding |
 
+**In short**
+
+- **Task 1.** I walked the flow 5 times on three new trial accounts, 2 times myself and 3 times with an AI browser agent. The biggest issue: the first message goes to Unassigned, but the Inbox opens on Mine, so a new user sees "empty" next to their first chat.
+- **The fix.** A channel counts as connected only when a test message arrives. The user opens that chat in one click and replies, with no popups before the first reply.
+- **Measure.** The number to move is the share of new workspaces that reply to a real customer within 7 days. The PostHog events for it are listed below.
+- **Task 3.** The design system has 13 components, docs, 18 lint rules and an agent layer for AI tools. With that layer, a smaller model built the second screen and needed 1 correction, where the first run needed 5.
+- **Not done.** No tests with real users yet, and the WhatsApp route skips Meta's own screens. The plan is under "Next, with more time".
+
 **How to try it**
 
 1. Open the prototype. It starts at setup, after sign-up.
@@ -101,14 +109,14 @@ My proposed events, per workspace. The prototype fires all of them through [`src
 | 3 | `channel_setup_completed` | `channel`, `install_route` |
 | 4 | `channel_verified`, the first inbound message | `is_test`, `seconds_since_setup` |
 | 5 | `first_conversation_opened` | `source`: `proof_card`, `banner`, `empty_state_link`, `list` |
-| 6 | `first_reply_sent` | `seconds_since_message`, `seconds_since_signup` |
+| 6 | `first_reply_sent` | `is_test`, `seconds_since_message`, `seconds_since_signup` |
 | 7 | `lifecycle_stage_set` | `stage`, `from` |
 | 8 | `ai_agent_enabled` | `knowledge_source`, `channel` |
 | 9 | `teammate_invited` | `count`, `from` |
 
 12 more events explain why users drop between steps: `setup_answered`, `setup_change_opened`, `recommended_channel_shown`, `channel_catalog_opened`, `test_page_opened`, `channel_verification_blocked`, `support_chat_opened`, `first_message_banner_shown`, `ai_agent_preview_shown`, `deferred_prompt_shown`, `invite_opened` and `video_opened`. Each one's properties are in `analytics.ts`.
 
-- **The number to move.** The share of new workspaces that send a first reply within 24 hours of sign-up. First, measure today's flow for 2 weeks. Then show the new flow to half of the new workspaces and compare the two groups. The aim is 20% more first replies than today. The 20% is my assumption.
+- **The number to move.** The share of new workspaces that reply to a real customer within 7 days of sign-up. That is `first_reply_sent` with `is_test` false. A reply to the user's own test message does not count, because the prototype makes that reply easy. The test reply is only an early signal, read at 24 hours. First, measure today's flow for 2 weeks. Then show the new flow to half of the new workspaces and compare the two groups. The aim is 20% more first replies than today. The 20% is my assumption.
 - **How we know issue 1 is fixed.** Half of users open the first chat within 1 minute of its arrival, from `channel_verified` to `first_conversation_opened`. And no prompt shows before the first reply, so there are 0 `deferred_prompt_shown` before `first_reply_sent`.
 - **Second number.** The share of replying workspaces that set a Lifecycle stage within 24 hours.
 - **Must not drop.** Channels set up in the first session, setup completion, a real customer message within 7 days, and trial-to-paid conversion.
@@ -125,7 +133,7 @@ The Inbox can only tell the truth if the product knows a message arrived. So the
 | `/` | Setup, one screen. Name and website come from the email. The channel pick shows its effect: "We will start you with Website Chat." |
 | `/home/` | Home. Website Chat gets 4 steps: Connect, Reply, AI Agent, "Put the chat on nilewood.com". Other channels get the first 3. |
 | `/improved-step/` | Inbox, the fixed step. |
-| `/channels/` | Pick your first channel, the Task 3 screen. |
+| `/channels/` | The channel catalog, the Task 3 screen. |
 
 ### Before and after
 
@@ -222,15 +230,17 @@ The set is 5 onboarding components: ChecklistItem, ProgressIndicator, SetupCard,
 
 **For both.** The lint rules in [`lint/rio-plugin.mjs`](lint/rio-plugin.mjs) block one-off values and rebuilt components, and CI runs them on every push.
 
-I wrote the agent layer after the first AI run, from the gaps it found. Proof 2 below shows the difference it made.
+I wrote the agent layer after the first AI run, from the gaps it found. The second run below shows the difference it made.
 
-### The second screen: Pick your first channel
+### The second screen: the channel catalog
 
-[`src/screens/second-screen/`](src/screens/second-screen/), at `/channels/` and `/channels/whatsapp/`. It answers Task 1 issue 2. WhatsApp asks one question, "Where is this number now?", as four radio rows, and a panel shows what happens next. No button leads to deleting an account.
+[`src/screens/second-screen/`](src/screens/second-screen/), at `/channels/` and `/channels/whatsapp/`. The prompt called it "Pick your first channel". The title is respond.io's own, "Channel catalog", and that line sits under it. It answers Task 1 issue 2. WhatsApp asks one question, "Where is this number now?", as four radio rows, and a panel shows what happens next. No button leads to deleting an account.
 
-An AI tool built it from the components, docs, lint rules and tokens, without seeing the other screens. The prompt, my 14 corrections and the 15 gaps are in [`docs/prompt.md`](docs/prompt.md).
+An AI tool built it from the components, docs, lint rules and tokens, without seeing the other screens. The prompt, the 14 corrections and the 15 gaps are in [`docs/prompt.md`](docs/prompt.md).
 
-### Proof 2: the same prompt, after the fixes
+Not all of it comes from the set. The set has no Tabs, panel or numbered list component, so three parts are built by hand: the category tabs, the "What happens next" panel and its numbered steps. Each is logged as a gap, and each is the next component to add.
+
+### The same prompt, after the fixes
 
 The first run showed where the docs failed. So I wrote the agent layer described above: `AGENTS.md`, the skill and the hook. Then I ran the same test again.
 
@@ -248,7 +258,7 @@ The first run showed where the docs failed. So I wrote the agent layer described
 | The 5 corrections caused by doc gaps: progress label, picked state, search icon, back link, one primary | 5 needed | 0 needed | 1 needed: two primary buttons on the empty search |
 | Catalog layout | Narrow, I fixed it by hand | Narrow: the skill named one page frame | 4 across, like respond.io |
 
-Run 2 used the narrow setup frame, because the skill named only that frame. I added the in-app frame to the skill, and run 3 used it. No run could wire the Connect buttons. That is product work, not docs. Details: [`docs/prompt.md`](docs/prompt.md#second-run-with-the-agent-layer).
+Run 2 used the narrow setup frame, because the skill named only that frame. I added the in-app frame to the skill, and run 3 used it. Haiku is smaller and less capable than Opus, so run 3 is the hard test. It still matched run 2 on lint and build, and needed 1 correction where run 1 needed 5. No run could wire the Connect buttons. That is product work, not docs. Details: [`docs/prompt.md`](docs/prompt.md#second-run-with-the-agent-layer).
 
 ### How another team adopts it
 

@@ -141,7 +141,10 @@ export function ImprovedStep() {
   const arrivedAt = useRef<number | null>(null);
   const hasChat = listsChat(state);
 
-  /** Entry from Home: open on Unassigned with the chat open, before the first paint, so the waiting Inbox never flashes. */
+  /**
+   * Restores what already happened, before the first paint, so the waiting Inbox never flashes.
+   * From "Open the chat" on Home: Unassigned with the chat open. Any other way in after the message: Mine with the arrival banner.
+   */
   useLayoutEffect(() => {
     const stored = getOnboarding();
     const { firstReplyAt } = stored.timestamps;
@@ -150,7 +153,10 @@ export function ImprovedStep() {
       dispatch({ type: "replyRestored", text, at: firstReplyAt, fromHome: stored.inboxEntry === "chat-open" });
       return;
     }
-    if (stored.inboxEntry !== "chat-open") return;
+    if (stored.inboxEntry !== "chat-open") {
+      if (stored.timestamps.verifiedAt !== null) dispatch({ type: "arrivalRestored" });
+      return;
+    }
     dispatch({ type: "enteredFromHome" });
     if (stored.timestamps.firstConversationOpenedAt === null) markChatOpened("proof_card");
   }, []);
@@ -257,7 +263,7 @@ export function ImprovedStep() {
     if (shift !== 0) window.scrollBy({ top: shift, behavior: "instant" });
     if (!first) return;
     const { signedUpAt } = getOnboarding().timestamps;
-    track("first_reply_sent", { seconds_since_message: secondsSince(messageTime(), at), seconds_since_signup: secondsSince(signedUpAt, at) });
+    track("first_reply_sent", { is_test: true, seconds_since_message: secondsSince(messageTime(), at), seconds_since_signup: secondsSince(signedUpAt, at) });
     updateOnboarding((s) => ({ ...s, firstReplyText: text, timestamps: { ...s.timestamps, firstReplyAt: at } }));
   }
 

@@ -112,20 +112,20 @@ function WhatsAppScreen({ fromHome }: { fromHome: boolean }) {
         <NextSteps picked={picked} onUseNewNumber={chooseNewNumber} onMoveFirst={() => showNote("Moving a number to the WhatsApp Business app happens in WhatsApp on the phone. It is not part of this prototype.", "move-first")} note={noteAt("move-first")} />
       </main>
 
-      {/* On phones the footer sticks to the bottom of the screen. From 768px it follows the content, so Continue sits near the answer. */}
-      <footer className="sticky bottom-0 border-t border-border-subtle bg-bg-canvas md:static md:border-0">
-        <div className={cn("mx-auto flex w-full items-center justify-between gap-3 px-4 py-3 sm:px-6", WIDTH)}>
-          <Button href={back.href} variant="secondary" iconStart="arrow-left">
-            Back
-          </Button>
-          {/* Personal WhatsApp cannot connect as it is, so its two ways forward are in the panel instead. */}
-          {picked?.route !== "personal" && (
+      {/*
+        The header's back link is the only way back, so the screen has one back control. Personal WhatsApp cannot
+        connect as it is, so its two ways forward are in the panel and the footer is not drawn.
+        On phones the footer sticks to the bottom of the screen. From 768px it follows the content, so Continue sits near the answer.
+      */}
+      {picked?.route !== "personal" && (
+        <footer className="sticky bottom-0 border-t border-border-subtle bg-bg-canvas md:static md:border-0">
+          <div className={cn("mx-auto flex w-full items-center justify-end gap-3 px-4 py-3 sm:px-6", WIDTH)}>
             <Button variant="primary" iconEnd="arrow-right" onClick={onContinue}>
               Continue
             </Button>
-          )}
-        </div>
-      </footer>
+          </div>
+        </footer>
+      )}
     </div>
   );
 }
@@ -172,7 +172,7 @@ function NextSteps({ picked, onUseNewNumber, onMoveFirst, note }: NextStepsProps
         {picked && picked.steps.length > 0 && (
           <ol className="flex flex-col gap-2">
             {picked.steps.map((step, index) => (
-              <li key={step} className="flex gap-2.5 text-body text-pretty text-text-primary">
+              <li key={step} className="flex gap-3 text-body text-pretty text-text-primary">
                 <span aria-hidden className="flex size-5 shrink-0 items-center justify-center rounded-round bg-bg-raised text-caption font-semibold text-text-secondary">
                   {index + 1}
                 </span>

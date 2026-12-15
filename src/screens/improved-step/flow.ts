@@ -55,6 +55,11 @@ export type FlowAction =
   | { type: "reviewStarted" }
   | { type: "replySent"; text: string; at: number }
   | { type: "enteredFromHome" }
+  /**
+   * The message arrived earlier, and the user came another way, such as the rail's Inbox icon. The Inbox opens
+   * as it would for any new chat: Mine, the arrival banner, and Mine pointing to Unassigned.
+   */
+  | { type: "arrivalRestored" }
   /** The user replied on an earlier visit. The store keeps the reply, so the thread and the steps come back as they were. */
   | { type: "replyRestored"; text: string; at: number; fromHome: boolean }
   /** Prototype only: back to the arrived message with the chat open and no reply, to try the reply again. */
@@ -142,16 +147,9 @@ export function flowReducer(state: FlowState, action: FlowAction): FlowState {
     case "replySent":
       return replySent(state, action.text, action.at);
     case "enteredFromHome":
-      return homeEntryState;
+    case "arrivalRestored":
     case "replyRestored":
-      return {
-        ...homeEntryState,
-        phase: "replied",
-        view: "mine",
-        replies: [action.text],
-        repliedAt: action.at,
-        entry: action.fromHome ? "home" : "direct",
-      };
+      return restore(action);
     case "viewSelected":
       return selectView(state, action.view);
     case "chatOpened":
@@ -165,6 +163,20 @@ export function flowReducer(state: FlowState, action: FlowAction): FlowState {
     default:
       return layoutChange(state, action);
   }
+}
+
+/** How the screen starts when something already happened on an earlier visit or on Home. */
+function restore(action: Extract<FlowAction, { type: "enteredFromHome" | "arrivalRestored" | "replyRestored" }>): FlowState {
+  if (action.type === "enteredFromHome") return homeEntryState;
+  if (action.type === "arrivalRestored") return arrive(initialState);
+  return {
+    ...homeEntryState,
+    phase: "replied",
+    view: "mine",
+    replies: [action.text],
+    repliedAt: action.at,
+    entry: action.fromHome ? "home" : "direct",
+  };
 }
 
 /** Actions that only open, close or dismiss a part of the screen. */

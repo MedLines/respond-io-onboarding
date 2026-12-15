@@ -287,8 +287,10 @@ export function Home() {
   );
   const media =
     phase === "waiting" && testMessageHasQr(channel) ? (
-      <div className="flex justify-center">
+      // The caption ties the code to the card beside it: it is the same test page the button opens.
+      <div className="flex h-full flex-col items-center justify-center gap-2">
         <TestQr />
+        <p className="text-caption text-text-secondary">Scan to open the test page</p>
       </div>
     ) : undefined;
 
@@ -320,7 +322,7 @@ export function Home() {
         <div className="mx-auto grid max-w-5xl grid-cols-1 gap-10 lg:grid-cols-4 lg:gap-8">
           <div className="flex min-w-0 flex-col gap-4 lg:col-span-3">
             <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
-              <HomeHeading headingRef={heading} allDone={allDone} name={state.user.name} live={`${answers.businessName} is live on ${label}.`} />
+              <HomeHeading headingRef={heading} allDone={allDone} started={done > 0} name={state.user.name} live={`${answers.businessName} is live on ${label}.`} />
               {/* The shared name keeps the progress bar in place when the page changes to the catalog or a channel screen. */}
               <div style={{ "--vt": "guide-progress" }} className="vt-name relative w-48">
                 <Confetti show={celebrating} />
@@ -380,16 +382,19 @@ export function Home() {
   );
 }
 
-type HomeHeadingProps = { headingRef: Ref<HTMLHeadingElement>; allDone: boolean; name: string; live: string };
+type HomeHeadingProps = { headingRef: Ref<HTMLHeadingElement>; allDone: boolean; started: boolean; name: string; live: string };
 
-/** "Hello, Mohammed! Let's get started." during setup. When every step is done, "You're all set, Mohammed" with what is live. */
-function HomeHeading({ headingRef, allDone, name, live }: HomeHeadingProps) {
+/**
+ * "Hello, Mohammed! Let's get started." before any step is done, "Let's keep going." after one.
+ * When every step is done, "You're all set, Mohammed" with what is live.
+ */
+function HomeHeading({ headingRef, allDone, started, name, live }: HomeHeadingProps) {
   const h1 = "flex items-center gap-2 text-title font-bold text-text-strong outline-none";
   if (!allDone) {
     return (
       <h1 ref={headingRef} tabIndex={-1} className={h1}>
         <span aria-hidden>👋</span>
-        Hello, {name}! Let&apos;s get started.
+        Hello, {name}! {started ? "Let's keep going." : "Let's get started."}
       </h1>
     );
   }

@@ -501,7 +501,7 @@ Accessibility:
 - The buttons are the only controls. The card is not a link or a button, so nothing interactive is nested.
 - The title is a heading, an `h3` by default, so screen reader users can jump from card to card. The tag follows the heading in the DOM, so the title is read first.
 - The logo is decorative, because the title names the channel.
-- Each button's description is the card title. A screen reader says "Connect, button, Website Chat", not sixteen bare "Connect" buttons.
+- Each button's name is its label, then the card title: "Connect Website Chat", not sixteen bare "Connect" buttons. The label comes first, so voice control finds the button by the word on it.
 - The status area is a `role="status"` region. It is always rendered, empty while `idle`, so a change from waiting to received or problem is announced. Do not announce it again from the screen. On `received` the region holds only "Verified." and the status text, so a screen reader says "Verified. Your test message arrived." The bubble sits after the region, as a `figure` with the message in a `blockquote` and the time and channel as its caption.
 - Each status has its own mark: a spinner for waiting, `check-circle` with the word "Verified." for received and `alert-triangle` for problem. The words say the same, so colour is never the only signal. A hidden "Problem:" goes before a problem's text.
 - The recommended border is backed by the "Recommended for you" tag and the reason, and the locked state by the plan tag with a lock and the missing main action.

@@ -47,7 +47,10 @@ export type ChecklistItemProps = StatusProps &
     optional?: boolean;
     /** Compact only. One muted word after the title for a step that is not counted, such as "Tip". */
     tag?: string;
-    /** Compact only. tip: an uncounted item. It shows the info-circle mark in the secondary colour, never the current mark, until it is done. */
+    /**
+     * Compact only. tip: an item that does not count toward progress. It always shows the info-circle mark, never the
+     * green tick or the current mark, so a done tip never looks like a counted step. The mark takes the primary text colour when it is done.
+     */
     kind?: "step" | "tip";
     /** Compact only. The current step is folded while another item is open: its title is a button that calls this to open it. */
     onOpen?: () => void;
@@ -165,11 +168,11 @@ function CompactItem(props: ChecklistItemProps) {
         aria-hidden
         className={cn(
           "absolute start-2.5 top-6.5 bottom-1 w-0.5 rounded-pill group-last/step:hidden",
-          status === "completed" ? "bg-success" : "bg-border-subtle",
+          status === "completed" && kind === "step" ? "bg-success" : "bg-border-subtle",
         )}
       />
-      {kind === "tip" && status !== "completed" ? (
-        <Icon name="info-circle" size="lg" weight="strong" className="shrink-0 text-icon-secondary" />
+      {kind === "tip" ? (
+        <Icon name="info-circle" size="lg" weight="strong" className={cn("shrink-0", status === "completed" ? "text-text-primary" : "text-icon-secondary")} />
       ) : (
         <StatusMark status={status} />
       )}
