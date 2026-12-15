@@ -87,7 +87,8 @@ export function PrototypeControls({ actions = [], onReset, note = "", place = "e
       aria-label="Prototype controls"
       className={cn(
         "fixed end-3 bottom-3 z-20 flex flex-col",
-        place === "inbox" && "xl:start-15 xl:end-auto",
+        // In the Inbox on phones, the bottom corner holds the reply box's Summarize, so the pill sits in the empty end of the top bar.
+        place === "inbox" && "max-md:top-1.5 max-md:bottom-auto xl:start-15 xl:end-auto",
         " border border-dashed border-border-strong bg-bg-raised shadow-popover",
         open ? "w-64 gap-3 rounded-md p-3" : "rounded-pill py-1 ps-2 pe-1",
       )}

@@ -30,7 +30,7 @@ import { ContactPanel } from "./inbox-frame/contact-panel";
 import { Conversation } from "./inbox-frame/conversation";
 import { SidePanel, sideTabId } from "./inbox-frame/side-panel";
 import { ViewList } from "./inbox-frame/view-list";
-import { PILL_CLEARANCE, PrototypeControls } from "../_shared/prototype-controls";
+import { PrototypeControls } from "../_shared/prototype-controls";
 import { useNote, type NotePlace } from "../_shared/prototype-note";
 import { TrialBanner } from "../_shared/trial-banner";
 import { useInviteNudge } from "../_shared/use-invite-nudge";
@@ -362,8 +362,8 @@ export function ImprovedStep() {
     <ChannelProvider value={channel}>
       <div className="flex min-h-dvh md:h-dvh md:overflow-hidden">
         <AppRail done={stepsDoneCount} total={steps.length} />
-        {/* Under 768px the page scrolls, and the bottom room keeps the reply box clear of the folded prototype controls. From 768px the panes fill the screen and the pill sits in the side panel's empty foot. */}
-        <main className={cn("flex min-w-0 flex-1 flex-col", PILL_CLEARANCE, "md:pb-0")}>
+        {/* Under 768px the page scrolls and the prototype pill sits in the top bar, clear of the reply box. From 768px the panes fill the screen and the pill sits in the side panel's empty foot. */}
+        <main className="flex min-w-0 flex-1 flex-col">
           {/* Below 768px the rail is hidden, so this bar is the way back to Home. From 768px the rail's Setup link does it. */}
           <div className="flex border-b border-border-subtle px-4 py-2 md:hidden">
             <Button href="/home" transitionTypes={["back"]} variant="ghost" size="sm" iconStart="arrow-left" className="-ms-3">
