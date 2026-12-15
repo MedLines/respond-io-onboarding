@@ -1,0 +1,564 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+
+/*
+ * Design tokens. Values match respond.io's design language system (DLS),
+ * light and dark. Each role names the DLS variable it follows.
+ *
+ * Layer 1: raw palette. Only this file uses it.
+ * Layer 2: theme roles. Components use these through Tailwind classes.
+ * Layer 3: component values that belong to one component.
+ *
+ * Dark is the default. [data-theme="light"] on any element switches it and its children.
+ */
+
+/* Layer 1: raw palette */
+:root {
+  --rio-white: #ffffff;
+  --rio-black: #000000;
+
+  --rio-gray-50: #f9fafb;
+  --rio-gray-100: #f2f2f3;
+  --rio-gray-200: #e2e2e4;
+  --rio-gray-300: #ceced0;
+  --rio-gray-500: #8f8f94;
+  --rio-gray-550: #808b99;
+  --rio-gray-600: #7a7a7f;
+  --rio-gray-650: #525256;
+  --rio-gray-750: #3e3e41;
+  --rio-gray-800: #2f2f32;
+  --rio-gray-850: #222225;
+  --rio-gray-950: #101113;
+
+  --rio-slate-100: #b6bcc3;
+  --rio-slate-200: #cfd3d8;
+  --rio-slate-400: #97a0aa;
+  --rio-slate-600: #626f7f;
+  --rio-slate-800: #353c45;
+  --rio-slate-900: #282e34;
+
+  --rio-blue-50: #f0f5ff;
+  --rio-blue-100: #e6efff;
+  --rio-blue-200: #bdd6ff;
+  --rio-blue-300: #94bbff;
+  --rio-blue-400: #6ba4ff;
+  --rio-blue-500: #4287ff;
+  --rio-blue-600: #1a6eff;
+  --rio-blue-700: #0058f0;
+  --rio-blue-800: #0049c7;
+  --rio-blue-900: #003a9e;
+
+  --rio-violet-50: #f0f0ff;
+  --rio-violet-300: #938fff;
+  --rio-violet-500: #7370ff;
+  --rio-violet-900: #312f6a;
+
+  --rio-green-50: #dbf5e1;
+  --rio-green-400: #51d271;
+  --rio-green-600: #2ca54a;
+  --rio-green-700: #279141;
+  --rio-green-800: #1f7a37; /* tag text on green-50, 4.7:1 */
+  --rio-green-900: #2a4133;
+
+  --rio-orange-50: #ffebd1;
+  --rio-orange-400: #ffa024;
+  --rio-orange-500: #fa8900;
+  --rio-orange-700: #c46b00;
+  --rio-orange-800: #9a5400; /* tag text on orange-50, 5.0:1 */
+  --rio-orange-900: #3f3322;
+
+  --rio-red-50: #ffd4d1;
+  --rio-red-400: #ff5f57;
+  --rio-red-450: #ff8680;
+  --rio-red-500: #ff382e;
+  --rio-red-600: #ff1205;
+  --rio-red-700: #db0b00;
+  --rio-red-800: #b30900;
+  --rio-red-850: #8a0700;
+  --rio-red-200: #ffaea8;
+  --rio-red-900: #751600;
+
+  --rio-navy-800: #2c3a58; /* outgoing message bubble, read from the Inbox */
+  --rio-lime-500: #b0b42c; /* contact avatar, read from the Inbox */
+  --rio-purple-400: #7e57c2; /* user avatar, read from the Inbox */
+
+  /*
+   * Channel wash. A documented exception to the palette: each channel card carries a soft tint of
+   * the channel's brand colour, as respond.io's channel catalog does. Values read from the catalog on
+   * 14 Dec 2026, at 8% (TikTok 10%). Email channels take the colour of their logo.
+   * SetupCard sets --wash to one of these, and the channel-wash utility below draws it.
+   */
+  --rio-wash-whatsapp-business: rgb(33 211 102 / 8%);
+  --rio-wash-whatsapp-cloud: rgb(33 211 102 / 8%); /* the API card shows the green WhatsApp logo in the catalog, so it takes the WhatsApp green */
+  --rio-wash-messenger: rgb(0 132 255 / 8%);
+  --rio-wash-instagram: rgb(191 1 162 / 8%);
+  --rio-wash-telegram: rgb(39 165 231 / 8%);
+  --rio-wash-tiktok: light-dark(rgb(0 0 0 / 4%), rgb(0 0 0 / 10%)); /* 10% is near-invisible on dark; on white it read as a grey card, so light uses 4% */
+  --rio-wash-viber: rgb(102 92 172 / 8%);
+  --rio-wash-line: rgb(0 185 0 / 8%);
+  --rio-wash-wechat: rgb(26 173 25 / 8%);
+  --rio-wash-website-chat: rgb(0 132 255 / 8%);
+  --rio-wash-custom-channel: rgb(255 167 51 / 8%);
+  --rio-wash-google-workspace: rgb(66 133 244 / 8%);
+  --rio-wash-gmail: rgb(229 57 53 / 8%);
+  --rio-wash-outlook: rgb(0 120 212 / 8%);
+  --rio-wash-yahoo: rgb(96 1 210 / 8%);
+  --rio-wash-other-email: rgb(70 177 234 / 8%);
+
+  /* respond.io's AI Agent step: the "Set up AI Agent" button fill and the feature-row tiles. Measured in their app (dark). */
+  --rio-ai-fill: var(--rio-violet-300); /* rgb(147 143 255); black text 7.6:1 in both themes */
+  --rio-ai-tile: light-dark(var(--rio-violet-50), var(--rio-violet-900)); /* dark rgb(49 47 106) */
+  --rio-ai-icon: light-dark(var(--rio-violet-500), var(--rio-violet-300)); /* 3.4:1 on the light tile, 4.4:1 on the dark tile */
+
+  color-scheme: dark;
+}
+
+[data-theme="light"] { color-scheme: light; }
+[data-theme="dark"] { color-scheme: dark; }
+
+/* Layer 2: theme roles, mapped to Tailwind utilities. light-dark(light, dark). */
+@theme inline {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  /* Surfaces */
+  --color-bg-canvas: light-dark(var(--rio-white), var(--rio-gray-950)); /* DLS bg-neutral */
+  --color-bg-surface: light-dark(var(--rio-white), var(--rio-gray-850)); /* DLS bg-foreground-1 */
+  --color-bg-raised: light-dark(var(--rio-gray-100), var(--rio-gray-800)); /* DLS bg-gray */
+  --color-bg-raised-hover: light-dark(var(--rio-gray-200), var(--rio-gray-750)); /* DLS bg-gray-darker */
+  --color-bg-selected: light-dark(var(--rio-blue-50), var(--rio-slate-800)); /* DLS bg-blue */
+  --color-bg-tint: light-dark(color-mix(in srgb, var(--rio-gray-650) 8%, transparent), color-mix(in srgb, var(--rio-gray-300) 16%, transparent)); /* DLS bg-tag-lifecycle-default */
+  --color-bg-overlay: color-mix(in srgb, var(--rio-black) 40%, transparent); /* DLS bg-overlay */
+
+  /* Text and icons */
+  --color-text-strong: light-dark(var(--rio-black), var(--rio-white));
+  --color-text-primary: light-dark(var(--rio-slate-900), var(--rio-slate-200)); /* DLS text-primary */
+  --color-text-secondary: light-dark(var(--rio-slate-600), var(--rio-slate-400)); /* DLS text-secondary */
+  --color-text-muted: light-dark(var(--rio-slate-600), var(--rio-gray-550)); /* DLS text-tertiary, lifted to 4.5:1 on canvas */
+  --color-text-disabled: light-dark(var(--rio-gray-500), var(--rio-gray-650)); /* DLS text-disabled */
+  --color-text-link: light-dark(var(--rio-blue-700), var(--rio-blue-500)); /* DLS text-link; light uses blue-700 for 4.5:1 on white */
+  --color-text-on-action: light-dark(var(--rio-white), var(--rio-black)); /* DLS text-badge */
+  --color-icon-secondary: light-dark(var(--rio-slate-600), var(--rio-gray-550)); /* DLS icon-secondary */
+
+  /* Borders */
+  --color-border-subtle: light-dark(color-mix(in srgb, var(--rio-slate-800) 16%, transparent), color-mix(in srgb, var(--rio-slate-100) 16%, transparent)); /* DLS border-default */
+  --color-border-strong: light-dark(var(--rio-gray-500), var(--rio-slate-100)); /* DLS border-strong */
+  --color-border-focus: light-dark(var(--rio-blue-600), var(--rio-blue-400)); /* DLS border-selected */
+
+  /* Actions */
+  --color-action-primary: light-dark(var(--rio-blue-700), var(--rio-blue-400)); /* DLS button-primary; light uses the hover step for 4.5:1 with white text */
+  --color-action-primary-hover: light-dark(var(--rio-blue-800), var(--rio-blue-300));
+  --color-action-primary-pressed: light-dark(var(--rio-blue-900), var(--rio-blue-200));
+  --color-action-secondary: transparent; /* Rendered secondary buttons use dls:bg-transparent with border secondary-border */
+  --color-action-ghost-hover: light-dark(color-mix(in srgb, var(--rio-gray-650) 8%, transparent), color-mix(in srgb, var(--rio-gray-300) 16%, transparent)); /* DLS button-secondary-on-hover */
+  --color-action-ghost-pressed: light-dark(color-mix(in srgb, var(--rio-gray-650) 16%, transparent), color-mix(in srgb, var(--rio-gray-300) 32%, transparent));
+  --color-action-danger: light-dark(var(--rio-red-700), var(--rio-red-400)); /* DLS button-danger; light uses the hover step for 4.5:1 with white text */
+  --color-action-danger-hover: light-dark(var(--rio-red-800), var(--rio-red-450));
+  --color-action-danger-pressed: light-dark(var(--rio-red-850), var(--rio-red-200));
+  --color-action-disabled: light-dark(var(--rio-gray-200), var(--rio-gray-600)); /* DLS button-disabled */
+
+  /* Status */
+  --color-ai: light-dark(var(--rio-violet-500), var(--rio-violet-300)); /* DLS text-respond-ai */
+  --color-ai-bg: light-dark(var(--rio-violet-50), var(--rio-violet-900)); /* DLS bg-respond-ai */
+  --color-ai-fill: var(--rio-ai-fill);
+  --color-ai-fill-hover: color-mix(in srgb, var(--rio-ai-fill) 85%, var(--rio-white));
+  --color-ai-fill-pressed: color-mix(in srgb, var(--rio-ai-fill) 70%, var(--rio-white));
+  --color-ai-tile: var(--rio-ai-tile);
+  --color-ai-icon: var(--rio-ai-icon);
+  --color-text-on-ai: var(--rio-black);
+  --color-success: light-dark(var(--rio-green-700), var(--rio-green-400)); /* DLS text-success; light one step darker for 3:1 on tinted fills */
+  --color-success-bg: light-dark(var(--rio-green-50), var(--rio-green-900)); /* DLS bg-success */
+  --color-warning: light-dark(var(--rio-orange-700), var(--rio-orange-400)); /* DLS text-warning; light one step darker for 3:1 on tinted fills */
+  --color-warning-bg: light-dark(var(--rio-orange-50), var(--rio-orange-900)); /* DLS bg-warning */
+  --color-danger: light-dark(var(--rio-red-700), var(--rio-red-400)); /* DLS text-danger; light one step darker for 3:1 on tinted fills */
+  --color-danger-bg: light-dark(var(--rio-red-50), var(--rio-red-900)); /* DLS bg-error */
+  --color-info: light-dark(var(--rio-blue-600), var(--rio-blue-400)); /* DLS icon-selected */
+  --color-info-bg: light-dark(var(--rio-blue-100), var(--rio-slate-800)); /* DLS bg-info */
+
+  /* Inbox: message bubbles, avatars and content drawn on a coloured fill */
+  --color-bg-message-outgoing: light-dark(var(--rio-blue-100), var(--rio-navy-800)); /* the agent's bubble */
+  --color-avatar-lime: var(--rio-lime-500); /* contact avatar, same in both themes */
+  --color-avatar-violet: var(--rio-purple-400); /* user avatar, same in both themes */
+  --color-avatar-red: var(--rio-red-850); /* "Unassigned" avatar, same in both themes */
+  --color-on-fill: var(--rio-white); /* text, icons and knobs on avatars and toggles */
+  --color-on-lime: var(--rio-gray-950); /* initials on the lime avatar, 9:1 */
+
+  /* Tags on a card's top edge: tone text on the tone fill, one step darker in light for 4.5:1 at 12px */
+  --color-tag-success: light-dark(var(--rio-green-800), var(--rio-green-400)); /* 4.7:1 light, 5.7:1 dark on success-bg */
+  --color-tag-info: light-dark(var(--rio-blue-700), var(--rio-blue-300)); /* 5.0:1 light, 5.7:1 dark on info-bg */
+  --color-tag-warning: light-dark(var(--rio-orange-800), var(--rio-orange-400)); /* 5.0:1 light, 6.0:1 dark on warning-bg */
+
+  /* Type: measured from the app, Inter everywhere */
+  --text-*: initial;
+  --text-caption: 12px;
+  --text-caption--line-height: 16px;
+  --text-label: 14px;
+  --text-label--line-height: 16px;
+  --text-body: 14px;
+  --text-body--line-height: 20px;
+  --text-reading: 14px;
+  --text-reading--line-height: 22px;
+  --text-large: 16px;
+  --text-large--line-height: 20px;
+  --text-title: 20px;
+  --text-title--line-height: 24px;
+
+  /* Shape: DLS radius-rectangular-4, radius-rectangular-8, radius-rounded */
+  /*
+   * Spacing: one 4px base. Every padding, margin, gap, inset and size class is a multiple of it: p-1 = 4px, gap-2 = 8px,
+   * gap-3 = 12px, p-4 = 16px, px-6 = 24px, gap-8 = 32px. Half steps (1.5, 2.5) exist for 6px and 10px inside compact
+   * rows. Arbitrary values such as p-[13px] fail the lint (rio/no-arbitrary-value).
+   */
+  --spacing: 4px;
+
+  --radius-*: initial;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-pill: 9999px;
+  --radius-round: 50%;
+
+  --shadow-*: initial;
+  --shadow-popover: 0 4px 11px color-mix(in srgb, var(--rio-black) 15%, transparent);
+}
+
+/* Scroll areas keep room for the scrollbar, so content does not shift when it appears. */
+@utility scroll-stable {
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  overscroll-behavior: contain;
+}
+
+/* Channel wash: a soft brand tint from a channel card's top-right corner. The card sets --wash. */
+@utility channel-wash {
+  background-image: linear-gradient(225deg, var(--wash, transparent) 18%, transparent 60%);
+}
+
+/*
+ * Media fade: the bottom of a video thumbnail under white text. 70% black up to 70% of the box, then clear.
+ * White text on the solid part keeps 8:1 or more, and 80% white 6:1 or more, even over a white frame.
+ */
+@utility media-fade {
+  background-image: linear-gradient(to top, color-mix(in srgb, var(--rio-black) 70%, transparent) 70%, transparent);
+}
+
+/*
+ * Icon stroke. Iconsax draws a 1.5 stroke on a 24 grid, so the stroke scales with the icon.
+ * The strong weight draws 2. Bold (filled) glyphs have no stroke, so it does not change them.
+ */
+@utility icon-strong {
+  & [stroke] {
+    stroke-width: 2;
+  }
+}
+
+/*
+ * Motion. Values from the animate and better-ui skills.
+ * - swap: an icon that appears or swaps cross-fades, 300ms, scale 0.25 to 1, blur 4px to 0.
+ * - press: chips and buttons press to 0.96 in 150ms. Border, fill and text colour follow in 150ms.
+ * - effect: a line that appears under a control fades in with a 4px rise in 200ms. Its room is kept from the first paint.
+ * - reveal: a step body opens and closes by grid rows, 250ms on the drawer-height curve, and its content enters with opacity and 4px.
+ * Reduced motion keeps only the opacity fades: no scale, blur, rise or height change.
+ */
+:root {
+  --ease-swap: cubic-bezier(0.2, 0, 0, 1);
+  --ease-drawer-height: cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* Icon cross-fade. Every layer sits in one grid cell, so the slot keeps its size whether the icon shows or not. */
+@utility swap-stack {
+  display: inline-grid;
+  place-items: center;
+}
+@utility swap-layer {
+  grid-area: 1 / 1;
+  transition-property: opacity, filter, scale;
+  transition-duration: 300ms;
+  transition-timing-function: var(--ease-swap);
+}
+@utility swap-in {
+  opacity: 1;
+  scale: 1;
+  filter: blur(0);
+}
+@utility swap-out {
+  opacity: 0;
+  scale: 0.25;
+  filter: blur(4px);
+  @media (prefers-reduced-motion: reduce) {
+    scale: 1;
+    filter: none;
+  }
+}
+
+/* Press feedback for chips and other labels that act as buttons. Not while the input inside is disabled. */
+@utility press {
+  transition-property: scale, border-color, background-color, color, box-shadow;
+  transition-duration: 150ms;
+  transition-timing-function: ease-out;
+  &:active:not(:has(:disabled)) {
+    scale: 0.96;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    &:active:not(:has(:disabled)) {
+      scale: 1;
+    }
+  }
+}
+
+/* A line that appears under a control. A new key on the element replays the fade for a text change. */
+@utility effect-line {
+  transition-property: opacity, translate;
+  transition-duration: 200ms;
+  transition-timing-function: var(--ease-drawer-height);
+  @starting-style {
+    opacity: 0;
+    translate: 0 4px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    @starting-style {
+      translate: 0 0;
+    }
+  }
+}
+
+/* Height animation by grid rows. reveal-shut and reveal-open set the state. The child takes reveal-body. */
+@utility reveal {
+  display: grid;
+  transition: grid-template-rows 250ms var(--ease-drawer-height);
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+@utility reveal-shut {
+  grid-template-rows: 0fr;
+}
+/* @starting-style: a body that mounts already open, such as the Lifecycle tip when it first shows, still grows in. */
+@utility reveal-open {
+  grid-template-rows: 1fr;
+  @starting-style {
+    grid-template-rows: 0fr;
+  }
+}
+/* Clip with a margin, so focus rings inside still show. */
+@utility reveal-body {
+  min-height: 0;
+  overflow: clip;
+  overflow-clip-margin: 4px;
+  transition-property: opacity, translate;
+  transition-duration: 250ms;
+  transition-timing-function: var(--ease-drawer-height);
+}
+@utility reveal-body-shut {
+  opacity: 0;
+  translate: 0 4px;
+  @media (prefers-reduced-motion: reduce) {
+    translate: 0 0;
+  }
+}
+@utility reveal-body-open {
+  opacity: 1;
+  translate: 0 0;
+  @starting-style {
+    opacity: 0;
+    translate: 0 4px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    @starting-style {
+      translate: 0 0;
+    }
+  }
+}
+
+/*
+ * Growth by height, for a line that appears under a control: 200ms on the drawer-height curve. Nothing keeps an empty
+ * line. grow-y-shut and grow-y-open set the state. The child takes grow-body.
+ * Reduced motion: the size changes at once, and only the content's opacity fades.
+ */
+@utility grow-y {
+  display: grid;
+  transition: grid-template-rows 200ms var(--ease-drawer-height);
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+@utility grow-y-shut {
+  grid-template-rows: 0fr;
+}
+@utility grow-y-open {
+  grid-template-rows: 1fr;
+}
+@utility grow-body {
+  min-width: 0;
+  min-height: 0;
+  overflow: clip;
+  overflow-clip-margin: 4px;
+}
+
+/* A soft pulse for a waiting dot: opacity only, 1.6s. It stops under reduced motion. */
+@keyframes pulse-soft {
+  50% {
+    opacity: 0.35;
+  }
+}
+@utility pulse-soft {
+  animation: pulse-soft 1.6s ease-in-out infinite;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+/*
+ * All-done celebration, once per run. confetti-piece: a small piece that flies from the progress bar along --dx, --dy
+ * and turns by --r, in 900ms. celebrate-ticks: the done marks in a list pop in turn, 60ms apart.
+ * Reduced motion: no confetti and no scale, only an opacity fade on the marks.
+ */
+@keyframes confetti-burst {
+  from {
+    opacity: 1;
+    translate: 0 0;
+    rotate: 0deg;
+  }
+  to {
+    opacity: 0;
+    translate: var(--dx) var(--dy);
+    rotate: var(--r);
+  }
+}
+@utility confetti-piece {
+  position: absolute;
+  opacity: 0;
+  animation: confetti-burst 900ms cubic-bezier(0.2, 0.6, 0.35, 1) var(--delay, 0ms) both;
+  @media (prefers-reduced-motion: reduce) {
+    display: none;
+  }
+}
+@keyframes tick-pop {
+  from {
+    opacity: 0;
+    scale: 0.8;
+  }
+}
+@keyframes tick-fade {
+  from {
+    opacity: 0;
+  }
+}
+@utility celebrate-ticks {
+  & li [data-status="completed"] button > span > svg:first-child {
+    animation: tick-pop 300ms cubic-bezier(0.25, 1, 0.5, 1) both;
+  }
+  & li:nth-child(2) [data-status="completed"] button > span > svg:first-child { animation-delay: 60ms; }
+  & li:nth-child(3) [data-status="completed"] button > span > svg:first-child { animation-delay: 120ms; }
+  & li:nth-child(4) [data-status="completed"] button > span > svg:first-child { animation-delay: 180ms; }
+  & li:nth-child(5) [data-status="completed"] button > span > svg:first-child { animation-delay: 240ms; }
+  @media (prefers-reduced-motion: reduce) {
+    & li [data-status="completed"] button > span > svg:first-child {
+      animation-name: tick-fade;
+    }
+  }
+}
+
+/* A shared element between screens. The element sets --vt to its name in a style prop. */
+@utility vt-name {
+  view-transition-name: var(--vt);
+}
+
+/*
+ * Page changes: a 200ms cross-fade with an 8px shift. Forward comes in from the right, back from the left.
+ * Back links pass the "back" transition type. Shared elements morph on the swap curve.
+ * Reduced motion: a plain cross-fade, and shared elements do not move.
+ */
+@keyframes vt-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes vt-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes vt-from-right {
+  from {
+    opacity: 0;
+    translate: 8px 0;
+  }
+}
+@keyframes vt-to-left {
+  to {
+    opacity: 0;
+    translate: -8px 0;
+  }
+}
+@keyframes vt-from-left {
+  from {
+    opacity: 0;
+    translate: -8px 0;
+  }
+}
+@keyframes vt-to-right {
+  to {
+    opacity: 0;
+    translate: 8px 0;
+  }
+}
+::view-transition-group(*) {
+  animation-duration: 250ms;
+  animation-timing-function: var(--ease-swap);
+}
+::view-transition-old(.page) {
+  animation: 200ms ease-out both vt-to-left;
+}
+::view-transition-new(.page) {
+  animation: 200ms ease-out both vt-from-right;
+}
+html:active-view-transition-type(back)::view-transition-old(.page) {
+  animation-name: vt-to-right;
+}
+html:active-view-transition-type(back)::view-transition-new(.page) {
+  animation-name: vt-from-left;
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*) {
+    animation: none;
+  }
+  ::view-transition-old(*) {
+    animation: 200ms ease-out both vt-fade-out;
+  }
+  ::view-transition-new(*) {
+    animation: 200ms ease-out both vt-fade-in;
+  }
+}
+
+/* Layer 3: component values */
+:root {
+  --control-height-sm: 28px;
+  --control-height-md: 32px;
+  --control-height-lg: 36px;
+  /* DLS icon sizes */
+  --icon-size-xs: 16px;
+  --icon-size-sm: 18px;
+  --icon-size-md: 20px;
+  --icon-size-lg: 22px;
+  --icon-size-xl: 24px;
+}
+
+@layer base {
+  /* The root keeps the browser's 16px, so rem spacing stays on the 4px grid. */
+  html {
+    background: var(--color-bg-canvas);
+    color: var(--color-text-primary);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+    /* Every page keeps room for the scrollbar, so nothing shifts when a page grows tall enough to scroll. */
+    scrollbar-gutter: stable;
+  }
+  body {
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+  }
+}
