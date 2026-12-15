@@ -4,14 +4,14 @@ A new respond.io user connects a channel, and the first customer message lands i
 
 | | |
 | --- | --- |
-| Live prototype | PROTOTYPE_URL |
-| Storybook | STORYBOOK_URL |
-| Repo | REPO_URL |
+| Live prototype | https://respond-io-onboarding.vercel.app |
+| Storybook | https://respond-io-onboarding.vercel.app/storybook/ |
+| Repo | https://github.com/MedLines/respond-io-onboarding |
 
 **How to try it**
 
 1. Open the prototype. It starts at setup, after sign-up.
-2. The **Prototype** panel at the bottom right plays the customer and lists the last 8 analytics events.
+2. The **Prototype** panel at the bottom of the screen plays the customer and lists the last 8 analytics events.
 3. The Task 3 screen is at `/channels/`.
 
 ---
